@@ -5861,6 +5861,87 @@
         display: block;
         filter: brightness(0) invert(1);
       }
+
+      /* ==========================================
+         CUSTOM NAVBAR STYLING & ANIMATIONS OVERRIDES
+         ========================================== */
+      header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+        width: 100% !important;
+        z-index: 9999 !important;
+      }
+      
+      header.scrolled {
+        background: rgba(15, 15, 15, 0.75) !important;
+        backdrop-filter: blur(20px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+        padding-top: 14px !important;
+        padding-bottom: 14px !important;
+      }
+
+      /* Logo Hover Lift Effect */
+      header a[data-framer-name="Logo"] {
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      }
+      header a[data-framer-name="Logo"]:hover {
+        transform: scale(1.05) !important;
+      }
+
+      /* Links Hover Underline Animation */
+      header nav a.framer-text {
+        position: relative !important;
+        transition: color 0.3s ease !important;
+      }
+      header nav a.framer-text:hover {
+        color: var(--token-0eb58039-e132-4e00-9cce-d3949bb1665d, #d6fb03) !important;
+      }
+      header nav a.framer-text::after {
+        content: '' !important;
+        position: absolute !important;
+        width: 100% !important;
+        transform: scaleX(0) !important;
+        height: 2px !important;
+        bottom: -6px !important;
+        left: 0 !important;
+        background-color: var(--token-0eb58039-e132-4e00-9cce-d3949bb1665d, #d6fb03) !important;
+        transform-origin: bottom right !important;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      }
+      header nav a.framer-text:hover::after {
+        transform: scaleX(1) !important;
+        transform-origin: bottom left !important;
+      }
+
+      /* Dropdown Menu Item Animation */
+      header nav [data-framer-name="Closed"] {
+        transition: all 0.3s ease !important;
+        border-radius: 8px !important;
+      }
+      header nav [data-framer-name="Closed"]:hover {
+        background: rgba(255, 255, 255, 0.05) !important;
+        box-shadow: 0 0 15px rgba(214, 251, 3, 0.1) !important;
+      }
+
+      /* Call To Action button dynamic hover */
+      header .framer-q76les-container a {
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      }
+      header .framer-q76les-container a:hover {
+        background-color: var(--token-0eb58039-e132-4e00-9cce-d3949bb1665d, #d6fb03) !important;
+        transform: translateY(-2px) scale(1.05) !important;
+        box-shadow: 0 8px 25px rgba(214, 251, 3, 0.3) !important;
+      }
+      header .framer-q76les-container a:hover p {
+        color: var(--token-8469ed84-6756-44f6-938c-e648a223bac1, rgb(25, 25, 25)) !important;
+      }
     </style>
 
     <!-- Inject custom "Made by" badge -->
@@ -5928,8 +6009,22 @@
           }
         }
 
+        // Scroll handler to toggle sticky header styling
+        function handleScroll() {
+          var header = document.querySelector('header');
+          if (header) {
+            if (window.scrollY > 30) {
+              header.classList.add('scrolled');
+            } else {
+              header.classList.remove('scrolled');
+            }
+          }
+        }
+        window.addEventListener('scroll', handleScroll);
+
         // Run immediately and setup observer
         updateDOM();
+        handleScroll();
         observer = new MutationObserver(updateDOM);
         observer.observe(document.body, { childList: true, subtree: true, characterData: true });
       })();
