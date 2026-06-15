@@ -5898,10 +5898,40 @@
           }
         }
 
-        // Run immediately and on every DOM mutation (intrface.in re-renders)
-        hideElements();
-        var observer = new MutationObserver(hideElements);
-        observer.observe(document.body, { childList: true, subtree: true });
+        function replacePricing() {
+          var walker = document.createTreeWalker(
+            document.body,
+            NodeFilter.SHOW_TEXT,
+            null,
+            false
+          );
+          var node;
+          while (node = walker.nextNode()) {
+            if (node.nodeValue.indexOf('$50') !== -1) {
+              node.nodeValue = node.nodeValue.replace(/\$50/g, '₹3,999');
+            }
+            if (node.nodeValue.indexOf('$120') !== -1) {
+              node.nodeValue = node.nodeValue.replace(/\$120/g, '₹9,999');
+            }
+          }
+        }
+
+        var observer;
+        function updateDOM() {
+          if (observer) {
+            observer.disconnect();
+          }
+          hideElements();
+          replacePricing();
+          if (observer) {
+            observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+          }
+        }
+
+        // Run immediately and setup observer
+        updateDOM();
+        observer = new MutationObserver(updateDOM);
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
       })();
     </script>
     <!-- End of bodyEnd -->
